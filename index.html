@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rohit S. · Pollen</title>
+<meta name="description" content="Rohit S., GTM and Growth Engineer. I build signal-led outbound: scrapers, intent signals and automated workflows that book meetings.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rohit-gtm.vercel.app/">
+<meta property="og:title" content="Rohit S. · GTM / Growth Engineer">
+<meta property="og:description" content="Signal-led outbound, built and run end to end. 40+ meetings booked, reply rate from 2% to 21%.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Rohit S. · GTM / Growth Engineer">
+<meta name="twitter:description" content="Signal-led outbound, built and run end to end. 40+ meetings booked, reply rate from 2% to 21%.">
+<meta name="theme-color" content="#1A2BD6">
+<title>Rohit S. · GTM / Growth Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -59,8 +68,10 @@ header nav a.on::before{content:"";position:absolute;left:-12px;top:50%;width:6p
 body:not([data-route=home]) #reach{display:none}
 @media (max-width:760px){.stop{grid-template-columns:1fr;min-height:0;gap:0}.stop.flip .copy{order:0}.bed{height:34vh}.copy{padding:50px 0 10px}.jhead span:last-child{display:none}#reach{left:auto;right:14px;bottom:14px}}
 #flight{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-main{position:relative;z-index:1}
-body[data-route=home] .light{background:transparent}
+main{position:static}
+[data-view=home]>*:not(.light),[data-view=home] .light>*,.shared>*:not(.light),.shared .light>*{position:relative;z-index:1}
+[data-view=home]>.hero{position:relative}
+
 body:not([data-route=home]) #flight{display:none}
 body[data-route=home] #target{visibility:hidden}
 .hero-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
@@ -161,9 +172,9 @@ h2{margin:0;font-weight:900;font-size:clamp(54px,9vw,140px);line-height:.85;lett
 /* lab */
 .lab{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:60px;border:1px dashed var(--rule)}
 .lab h4{grid-column:1/-1;margin:0;padding:14px 18px;border-bottom:1px dashed var(--rule);font-weight:400;color:var(--m)}
-.lab button{padding:20px 18px 24px;text-align:left;border-left:1px dashed var(--rule);min-height:190px;display:flex;flex-direction:column;gap:10px;transition:background .2s,color .2s}
-.lab button:nth-child(2){border-left:0}
-.lab button:hover{background:#EEF0FF}
+.lab .labi{padding:20px 18px 24px;text-align:left;border-left:1px dashed var(--rule);min-height:190px;display:flex;flex-direction:column;gap:10px;transition:background .2s,color .2s}
+.lab .labi:nth-child(2){border-left:0}
+
 .lab strong{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.05}
 .lab span{color:var(--s);font-size:15px;line-height:1.45}
 .lab .mono{color:var(--m);margin-top:auto;font-size:12px}
@@ -215,6 +226,8 @@ h2{margin:0;font-weight:900;font-size:clamp(54px,9vw,140px);line-height:.85;lett
 .btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 24px;border:2px solid var(--w);font-weight:500;font-size:17px;transition:background .2s,color .2s}
 .btn.solid,.btn:hover{background:var(--w);color:var(--bg)}
+.btn.solid:hover{background:transparent;color:var(--w)}
+.btn .ar{display:inline-block;transition:transform .25s}.btn:hover .ar{transform:translateX(5px)}
 #target{width:min(290px,28vw);aspect-ratio:1;display:block;cursor:crosshair}
 footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:clamp(70px,9vw,120px);padding-top:16px;color:var(--m);font-size:12px}
 
@@ -367,8 +380,8 @@ body:not([data-route=logs]) .to-book{display:none}
  .row canvas{width:96px;height:72px}
  .arrow{display:none}
  .lab{grid-template-columns:1fr 1fr}
- .lab button{border-left:0;border-top:1px dashed var(--rule);min-height:0}
- .lab button:nth-child(2){border-top:0}
+ .lab .labi{border-left:0;border-top:1px dashed var(--rule);min-height:0}
+ .lab .labi:nth-child(2){border-top:0}
  .contact-grid{grid-template-columns:1fr}
  #target{width:min(240px,60vw);justify-self:center}
  .dl{grid-template-columns:1fr}
@@ -380,7 +393,7 @@ body:not([data-route=logs]) .to-book{display:none}
  header nav{gap:14px}
  header nav a.on::before{display:none}
  .lab{grid-template-columns:1fr}
- .lab button:nth-child(3){border-top:1px dashed var(--rule)}
+ .lab .labi:nth-child(3){border-top:1px dashed var(--rule)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 /* typography: give symbols room inside tight, heavy numbers */
@@ -415,6 +428,14 @@ h2,h3,.big,.door strong,.next strong,.learn strong,.row h3,.jgo strong,.name{wor
 @media (max-width:900px){.about-grid{grid-template-columns:1fr}}
 .about-fp{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--rule);color:var(--w);font-size:15.5px;line-height:1.55;max-width:62ch}
 .about-fp .mono{display:block;color:var(--m);font-size:11px;margin-bottom:8px}
+.prin{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.prin li{padding:24px 18px 26px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.prin li:first-child{padding-left:0}.prin li:last-child{border-right:0;padding-right:0}
+.prin .mono{color:var(--m);font-size:11px}
+.prin strong{display:block;margin-top:22px;font-size:clamp(19px,1.6vw,24px);font-weight:900;letter-spacing:-.03em;word-spacing:.06em;line-height:1.05}
+.prin p{margin:10px 0 0;color:var(--s);font-size:14px;line-height:1.5}
+@media (max-width:1000px){.prin{grid-template-columns:1fr 1fr}.prin li{padding:20px 14px 20px 0!important;border-right:0}.prin li:nth-child(odd){border-right:1px solid var(--rule)}.prin li:nth-child(even){padding-left:14px!important}.prin li:last-child{grid-column:1/-1;border-right:0}}
+@media (max-width:560px){.prin{grid-template-columns:1fr}.prin li,.prin li:nth-child(even),.prin li:nth-child(odd){padding:18px 0!important;border-right:0!important}}
 </style>
 </head>
 <body>
@@ -490,7 +511,7 @@ h2,h3,.big,.door strong,.next strong,.learn strong,.row h3,.jgo strong,.name{wor
  <a class="back mono" href="#/">← Home</a>
  <div class="sh rv"><span class="mono">01 · Builds</span><h2>Builds</h2></div>
  <div class="wrap" id="rows"></div>
- <div class="lab rv" id="lab"><h4 class="mono">In the lab · 5 queued, next to ship</h4></div>
+ <div class="lab rv" id="lab"><h4 class="mono">Up next · in the lab</h4></div>
 </section>
 </div>
 
@@ -545,11 +566,33 @@ h2,h3,.big,.door strong,.next strong,.learn strong,.row h3,.jgo strong,.name{wor
   </div>
  </div>
 
- <div class="jh rv"><h3>What I learned</h3></div>
+ <div class="jh rv"><h3>First principles</h3><span class="mono">How I think about GTM</span></div>
+ <ol class="prin rv">
+  <li><span class="mono">01</span><strong>Signal before volume</strong><p>Reach a company when something just changed: a hire, a round, a new tool.</p></li>
+  <li><span class="mono">02</span><strong>Timing beats copy</strong><p>The same message lands or dies on when it arrives.</p></li>
+  <li><span class="mono">03</span><strong>Write to one person</strong><p>A message for everyone is read by no one.</p></li>
+  <li><span class="mono">04</span><strong>Prove it, then automate</strong><p>Run it by hand until it works, then hand it to the pipeline.</p></li>
+  <li><span class="mono">05</span><strong>Count meetings, not activity</strong><p>Sends and opens are noise. Conversations that turn into calls are the number.</p></li>
+ </ol>
+
+ <div class="jh rv"><h3>Findings</h3><span class="mono">What the data showed</span></div>
  <ul class="learn rv">
   <li><strong>Segment by role</strong><p>Splitting one post into three role segments got about 4x the replies.</p></li>
   <li><strong>Signals beat engagement</strong><p>68% of construction leads came from intent sources, with a 61% ICP match.</p></li>
-  <li><strong>Write for the hiring team</strong><p>Replies went from 2% to 12%.</p></li>
+  <li><strong>Write for the hiring team</strong><p>Speaking to the team that feels the problem moved replies from 2% to 12%.</p></li>
+  <li><strong>Small batches mislead</strong><p>A great week on a small list rarely holds. I judge a campaign after it has real volume.</p></li>
+  <li><strong>Automation sets the ceiling</strong><p>Once the pipeline ran on cron, reach went from a few hundred to 500–1,000 a week.</p></li>
+  <li><strong>Volume is the lever</strong><p>About 1% of outreach turns into a meeting, week after week. More good reach means more meetings.</p></li>
+ </ul>
+
+ <div class="jh rv"><h3>Signals tested</h3><span class="mono">Kept what converted</span></div>
+ <ul class="sig rv">
+  <li><span><b>Hiring</b> · job posts that signal the problem</span><span class="tag ok">Working</span></li>
+  <li><span><b>Cofounder and fundraising</b> · new cofounders, YC founders, rounds</span><span class="tag ok">Working</span></li>
+  <li><span><b>Tech stack</b> · 211 companies, 61% ICP fit</span><span class="tag ok">Working</span></li>
+  <li><span><b>Product reviews</b></span><span class="tag ok">Working</span></li>
+  <li><span><b>LinkedIn engagement</b> · fast, but low intent</span><span class="tag">Mixed</span></li>
+  <li><span><b>Acquisition news</b> and <b>industry directories</b></span><span class="tag no">Dropped</span></li>
  </ul>
 
  <a class="next rv" href="#/logs"><span class="mono">Next</span><strong>Logs till now →</strong></a>
@@ -565,7 +608,7 @@ h2,h3,.big,.door strong,.next strong,.learn strong,.row h3,.jgo strong,.name{wor
    <p class="big" style="margin-top:18px">Send a<br>signal.</p>
    <p class="sub">A 30-minute intro call. Tell me what your pipeline is doing, and I will tell you what I would build first.</p>
    <ul class="cover mono"><li>Where your signals get lost</li><li>The first system I would build</li><li>Whether we are a fit</li></ul>
-   <div class="btns"><a class="btn solid" href="#">Book a call →</a><a class="btn" href="mailto:rohits03.std@gmail.com">Email ↗</a><a class="btn" href="https://linkedin.com/in/rohits773625" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://github.com/roohhh-7" target="_blank" rel="noopener">GitHub ↗</a></div>
+   <div class="btns"><a class="btn solid" href="https://cal.com/rohit-s-fezsqa/30min" target="_blank" rel="noopener">Book a call <span class="ar">→</span></a><a class="btn" href="mailto:rohits03.std@gmail.com">Email ↗</a><a class="btn" href="https://linkedin.com/in/rohits773625" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://github.com/roohhh-7" target="_blank" rel="noopener">GitHub ↗</a></div>
   </div>
   <canvas id="target" class="rv" role="img" aria-label="A halftone target that ripples when clicked"></canvas>
  </div>
@@ -723,7 +766,7 @@ function drawFlight(t){
   butterfly(fo,bx,by,S,t,fly,tilt);
   {const o=Y>H*0.5?'1':'0';if(FL.ro!==o){FL.ro=o;$('#reach').style.opacity=o}}
   const rn=Math.round(reached/fl.length*128);if(rn!==FL.rn){FL.rn=rn;$('#reachN').textContent=String(Math.max(1,rn)).padStart(3,'0')}
-  const px=fo.getImageData(0,0,cols,rows).data,dpr=fc.width/W;fg.setTransform(dpr,0,0,dpr,0,0);fg.fillStyle='#1A2BD6';fg.fillRect(0,0,W,H);fg.fillStyle='#fff';FL.lights.forEach(r=>{const y0=r.y-Y;if(y0<H&&y0+r.h>0)fg.fillRect(0,y0,W,r.h)});
+  const px=fo.getImageData(0,0,cols,rows).data,dpr=fc.width/W;fg.setTransform(dpr,0,0,dpr,0,0);fg.clearRect(0,0,W,H);
   const R=st*0.6,pw=new Path2D(),pb=new Path2D();
   for(let y=0;y<rows;y++){const dy=Y+y*st,light=FL.lights.some(r=>dy>=r.y&&dy<r.y+r.h),P=light?pb:pw;
     for(let x=0;x<cols;x++){const v=px[(y*cols+x)*4]/255;if(v<0.06)continue;const r=R*Math.sqrt(v),cx=x*st,cy=y*st;P.moveTo(cx+r,cy);P.arc(cx,cy,r,0,6.2832)}}
@@ -753,7 +796,7 @@ const ICON={
 $('#rows').innerHTML=PROJ.slice(0,3).map((d,i)=>`<button class="row rv" type="button" data-open="${d.id}">
  <span class="mono">click ${String(i+1).padStart(4,'0')} · ${esc(d.st)}</span><canvas data-icon="${d.icon}" aria-hidden="true"></canvas>
  <span><h3>${esc(d.name)}</h3><p>${esc(d.lead)}</p></span><span class="arrow" aria-hidden="true">→</span></button>`).join('');
-$('#lab').insertAdjacentHTML('beforeend',PROJ.slice(3).map(d=>`<button type="button" data-open="${d.id}"><strong>${esc(d.name)}</strong><span>${esc(d.lead)}</span><span class="mono">Queued</span></button>`).join(''));
+$('#lab').insertAdjacentHTML('beforeend',PROJ.slice(3).map(d=>`<div class="labi"><strong>${esc(d.name)}</strong><span>${esc(d.lead)}</span><span class="mono">Queued</span></div>`).join(''));
 $$('canvas[data-icon]').forEach(c=>{const s=Halftone(c,(o,w,h,t)=>ICON[c.dataset.icon](o,w,h,t),{step:6,max:0.62});all.push(s)});
 
 /* services */
@@ -805,7 +848,7 @@ function route(){const h=location.hash.replace(/^#\/?/,'');const r=VIEWS.include
   if(dlg.open)dlg.close();
   requestAnimationFrame(()=>{all.forEach(s=>s.resize());bands();FL=null;
     if(h==='book')$('#book').scrollIntoView({behavior:prev==='home'?'smooth':'auto'});else window.scrollTo({top:0,behavior:'instant'});onScroll()});
-  document.title=r==='home'?'Rohit S. · Click log':'Rohit S. · '+({builds:'Builds',services:'Services',logs:'Logs till now',journey:'GTM journey'})[r]}
+  document.title=r==='home'?'Rohit S. · GTM / Growth Engineer':'Rohit S. · '+({builds:'Builds',services:'Services',logs:'Logs till now',journey:'GTM journey'})[r]}
 addEventListener('hashchange',route);route();
 
 /* loop */
@@ -817,6 +860,21 @@ function loop(ms){const t=ms/1000;scrollKick*=0.92;
   if(!reduce)requestAnimationFrame(loop)}
 document.fonts.ready.then(()=>{all.forEach(s=>s.resize());requestAnimationFrame(loop)});
 if(reduce){setTimeout(()=>all.forEach(s=>{s.resize();s.draw(1)}),300)}
+
+/* smooth wheel scrolling (mouse and trackpad only; touch and reduced motion keep native scrolling) */
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(pointer:fine)').matches)return;
+  let target=scrollY,cur=scrollY,on=false;
+  const max=()=>document.documentElement.scrollHeight-innerHeight;
+  function step(){cur+=(target-cur)*0.13;if(Math.abs(target-cur)<0.6){cur=target;on=false}
+    window.scrollTo({top:cur,behavior:'instant'});if(on)requestAnimationFrame(step)}
+  addEventListener('wheel',e=>{if(e.ctrlKey||e.defaultPrevented||(typeof dlg!=='undefined'&&dlg.open)||e.target.closest('dialog'))return;
+    const dy=e.deltaMode===1?e.deltaY*16:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;if(!dy)return;
+    e.preventDefault();if(!on){cur=scrollY;target=scrollY}
+    target=Math.max(0,Math.min(max(),target+dy));if(!on){on=true;requestAnimationFrame(step)}},{passive:false});
+  // keyboard, scrollbar, links and route changes move the page natively; follow them
+  addEventListener('scroll',()=>{if(!on){target=cur=scrollY}},{passive:true});
+  addEventListener('hashchange',()=>{on=false});
+})();
 </script>
 </body>
 </html>
